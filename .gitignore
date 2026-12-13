@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Sistema e editores
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Relatórios gerados pelo sistema
+relatorios/
