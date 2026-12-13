@@ -1,0 +1,16 @@
+test_abaixo_do_minimo (test_regras.TesteRegras.test_abaixo_do_minimo) ... ok
+test_divergencia_e_inversao (test_regras.TesteRegras.test_divergencia_e_inversao) ... ok
+test_entrada_e_venda_atualizam_saldo (test_regras.TesteRegras.test_entrada_e_venda_atualizam_saldo) ... ok
+test_perda_precisa_de_motivo (test_regras.TesteRegras.test_perda_precisa_de_motivo) ... ok
+test_produto_e_tipo_inexistentes (test_regras.TesteRegras.test_produto_e_tipo_inexistentes) ... ok
+test_quantidade_invalida_e_recusada (test_regras.TesteRegras.test_quantidade_invalida_e_recusada) ... ok
+test_retorno_nao_passa_da_degustacao_do_dia (test_regras.TesteRegras.test_retorno_nao_passa_da_degustacao_do_dia) ... ok
+test_saida_maior_que_saldo_e_recusada (test_regras.TesteRegras.test_saida_maior_que_saldo_e_recusada) ... ok
+test_sku_duplicado_e_recusado (test_regras.TesteRegras.test_sku_duplicado_e_recusado) ... ok
+test_troca_sem_saldo_desfaz_a_entrada (test_regras.TesteRegras.test_troca_sem_saldo_desfaz_a_entrada) ... ok
+test_troca_valida_grava_duas_linhas (test_regras.TesteRegras.test_troca_valida_grava_duas_linhas) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 3.370s
+
+OK

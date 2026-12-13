@@ -1,0 +1,113 @@
+# Sessão de exemplo do menu, com os dados de scripts/carregar_demo.py.
+# As respostas digitadas não aparecem aqui. Foram: opção 6 (abaixo do mínimo), opção 9 com a data 28/11/2026,
+# opção 3 tentando vender 999 caixas de CAP-006 (recusado por falta de saldo)
+# e opção 3 tentando registrar perda de ACE-001 sem motivo (recusado).
+
+Café Lumen | Controle de estoque
+Seu nome de usuário: 
+  1. Listar produtos e saldo
+  2. Cadastrar produto
+  3. Registrar movimentação
+  4. Registrar troca
+  5. Histórico de um produto
+  6. Produtos abaixo do mínimo
+  7. Perdas e degustações do período
+  8. Registrar contagem física
+  9. Divergências e possíveis inversões
+  0. Sair
+Opção:   sku      nome                           estoque_minimo  saldo  repor
+  -------  -----------------------------  --------------  -----  -----
+  CAP-006  Cápsula Lumen Descafeinado     15              5      10   
+  ACE-002  Xícara de Lungo 150ml          6               1      5    
+  ACE-003  Copo Térmico 300ml             5               0      5    
+  ACE-001  Xícara de Espresso 80ml        6               2      4    
+  ACE-004  Descalcificante                8               5      3    
+  ACE-005  Porta-cápsulas                 3               0      3    
+  MAQ-001  Máquina Lumen Compacta         2               0      2    
+  MAQ-002  Máquina Lumen com Vaporizador  1               0      1    
+
+  1. Listar produtos e saldo
+  2. Cadastrar produto
+  3. Registrar movimentação
+  4. Registrar troca
+  5. Histórico de um produto
+  6. Produtos abaixo do mínimo
+  7. Perdas e degustações do período
+  8. Registrar contagem física
+  9. Divergências e possíveis inversões
+  0. Sair
+Opção: Data da contagem [13/12/2026]: 
+Divergências:
+  sku      nome                      categoria  saldo_sistema  quantidade_contada  diferenca
+  -------  ------------------------  ---------  -------------  ------------------  ---------
+  CAP-004  Cápsula Lumen Intenso 10  Cápsula    42             39                  -3       
+  CAP-007  Cápsula Lumen Baunilha    Cápsula    19             21                  2        
+  CAP-008  Cápsula Lumen Caramelo    Cápsula    34             32                  -2       
+  ACE-004  Descalcificante           Acessório  5              4                   -1       
+
+Possíveis inversões:
+  sku_sobra  produto_sobra           sku_falta  produto_falta           quantidade
+  ---------  ----------------------  ---------  ----------------------  ----------
+  CAP-007    Cápsula Lumen Baunilha  CAP-008    Cápsula Lumen Caramelo  2         
+
+  1. Listar produtos e saldo
+  2. Cadastrar produto
+  3. Registrar movimentação
+  4. Registrar troca
+  5. Histórico de um produto
+  6. Produtos abaixo do mínimo
+  7. Perdas e degustações do período
+  8. Registrar contagem física
+  9. Divergências e possíveis inversões
+  0. Sair
+Opção:   codigo  nome                   sinal
+  ------  ---------------------  -----
+  ENT     Entrada                1    
+  VEN     Venda                  -1   
+  TRE     Troca (entrada)        1    
+  TRS     Troca (saída)          -1   
+  TRF     Transferência          -1   
+  PER     Perda                  -1   
+  DGC     Degustação de cliente  -1   
+  DGE     Degustação de equipe   -1   
+  RTD     Retorno de degustação  1    
+  AJP     Ajuste positivo        1    
+  AJN     Ajuste negativo        -1   
+Código do tipo: SKU do produto: Quantidade: Documento (nota fiscal, pedido) ou Enter: Observação ou Enter:   Não foi possível: Saldo insuficiente de CAP-006: tem 5, tentou tirar 999.
+
+  1. Listar produtos e saldo
+  2. Cadastrar produto
+  3. Registrar movimentação
+  4. Registrar troca
+  5. Histórico de um produto
+  6. Produtos abaixo do mínimo
+  7. Perdas e degustações do período
+  8. Registrar contagem física
+  9. Divergências e possíveis inversões
+  0. Sair
+Opção:   codigo  nome                   sinal
+  ------  ---------------------  -----
+  ENT     Entrada                1    
+  VEN     Venda                  -1   
+  TRE     Troca (entrada)        1    
+  TRS     Troca (saída)          -1   
+  TRF     Transferência          -1   
+  PER     Perda                  -1   
+  DGC     Degustação de cliente  -1   
+  DGE     Degustação de equipe   -1   
+  RTD     Retorno de degustação  1    
+  AJP     Ajuste positivo        1    
+  AJN     Ajuste negativo        -1   
+Código do tipo: SKU do produto: Quantidade: Documento (nota fiscal, pedido) ou Enter: Observação ou Enter:   Não foi possível: Perda precisa de um motivo na observação.
+
+  1. Listar produtos e saldo
+  2. Cadastrar produto
+  3. Registrar movimentação
+  4. Registrar troca
+  5. Histórico de um produto
+  6. Produtos abaixo do mínimo
+  7. Perdas e degustações do período
+  8. Registrar contagem física
+  9. Divergências e possíveis inversões
+  0. Sair
+Opção: Até mais.
