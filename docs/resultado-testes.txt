@@ -11,6 +11,6 @@ test_troca_sem_saldo_desfaz_a_entrada (test_regras.TesteRegras.test_troca_sem_sa
 test_troca_valida_grava_duas_linhas (test_regras.TesteRegras.test_troca_valida_grava_duas_linhas) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 3.370s
+Ran 11 tests in 2.681s
 
 OK

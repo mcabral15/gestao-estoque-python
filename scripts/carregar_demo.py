@@ -1,4 +1,4 @@
-"""Cria o banco estoque_cafe e registra um mês de movimentações fictícias.
+"""Cria o banco estoque_cafe e registra três meses de movimentações fictícias.
 
 Tudo é gravado pelas funções do sistema, então as regras valem aqui também
 (nenhuma saída deixa saldo negativo, perdas têm motivo etc.).
@@ -23,7 +23,7 @@ from estoque.conexao import conectar  # noqa: E402
 from estoque.erros import ErroEstoque  # noqa: E402
 
 random.seed(42)  # semente fixa: toda vez que rodar, gera os mesmos dados
-INICIO = date(2026, 11, 2)
+INICIO = date(2026, 9, 1)
 FIM = date(2026, 11, 28)
 USUARIOS = ("ana.estoque", "bruno.loja", "carla.loja")
 
@@ -66,9 +66,20 @@ def main():
     nota = 1002
     while dia <= FIM:
         if dia.weekday() == 0:  # segunda-feira: chega reposição das cápsulas
-            for sku in capsulas:
-                movimentacoes.registrar(conexao, sku, "ENT", random.randint(10, 25), "ana.estoque",
-                                        f"NF-{nota}", data_hora=hora(dia, 8, 9))
+            # o pedido completa pelo menos o estoque mínimo, com uma folga que varia
+            for p in produtos.listar(conexao):
+                if p["sku"] in capsulas:
+                    falta = p["estoque_minimo"] + random.randint(0, 15) - int(p["saldo"])
+                    movimentacoes.registrar(conexao, p["sku"], "ENT", max(random.randint(10, 25), falta),
+                                            "ana.estoque", f"NF-{nota}", data_hora=hora(dia, 8, 9))
+            nota += 1
+
+        if dia.day <= 7 and dia.weekday() == 0 and dia != INICIO:
+            # primeira segunda do mês: chega a reposição dos acessórios e máquinas
+            for p in produtos.listar(conexao):
+                if not p["sku"].startswith("CAP") and p["saldo"] < p["estoque_minimo"]:
+                    movimentacoes.registrar(conexao, p["sku"], "ENT", p["estoque_minimo"] * 2 - int(p["saldo"]),
+                                            "ana.estoque", f"NF-{nota}", data_hora=hora(dia, 8, 9))
             nota += 1
 
         for _ in range(random.randint(6, 12)):  # vendas do dia
@@ -81,13 +92,19 @@ def main():
 
         sku = random.choice(capsulas)  # degustação de cliente e retorno do que sobrou
         degustado = random.randint(1, 3)
-        movimentacoes.registrar(conexao, sku, "DGC", degustado, "bruno.loja", data_hora=hora(dia, 10, 12))
-        if degustado > 1 and random.random() < 0.5:
-            movimentacoes.registrar(conexao, sku, "RTD", 1, "bruno.loja", data_hora=hora(dia, 20, 21))
+        try:
+            movimentacoes.registrar(conexao, sku, "DGC", degustado, "bruno.loja", data_hora=hora(dia, 10, 12))
+            if degustado > 1 and random.random() < 0.5:
+                movimentacoes.registrar(conexao, sku, "RTD", 1, "bruno.loja", data_hora=hora(dia, 20, 21))
+        except ErroEstoque:
+            pass  # sem saldo do sabor sorteado: não tem degustação dele nesse dia
 
         if random.random() < 0.3:
-            movimentacoes.registrar(conexao, random.choice(capsulas), "DGE", 1, "carla.loja",
-                                    data_hora=hora(dia, 9, 10))
+            try:
+                movimentacoes.registrar(conexao, random.choice(capsulas), "DGE", 1, "carla.loja",
+                                        data_hora=hora(dia, 9, 10))
+            except ErroEstoque:
+                pass
 
         if random.random() < 0.25:
             motivo = random.choice(["Caixa amassada", "Embalagem violada", "Validade vencida"])

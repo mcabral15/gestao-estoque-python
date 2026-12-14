@@ -17,12 +17,14 @@ Seu nome de usuário:
   0. Sair
 Opção:   sku      nome                           estoque_minimo  saldo  repor
   -------  -----------------------------  --------------  -----  -----
-  CAP-006  Cápsula Lumen Descafeinado     15              5      10   
-  ACE-002  Xícara de Lungo 150ml          6               1      5    
+  CAP-007  Cápsula Lumen Baunilha         15              0      15   
+  CAP-006  Cápsula Lumen Descafeinado     15              3      12   
+  ACE-002  Xícara de Lungo 150ml          6               0      6    
   ACE-003  Copo Térmico 300ml             5               0      5    
   ACE-001  Xícara de Espresso 80ml        6               2      4    
-  ACE-004  Descalcificante                8               5      3    
-  ACE-005  Porta-cápsulas                 3               0      3    
+  ACE-004  Descalcificante                8               6      2    
+  ACE-005  Porta-cápsulas                 3               1      2    
+  CAP-005  Cápsula Lumen Intenso 12       20              18     2    
   MAQ-001  Máquina Lumen Compacta         2               0      2    
   MAQ-002  Máquina Lumen com Vaporizador  1               0      1    
 
@@ -40,10 +42,10 @@ Opção: Data da contagem [13/12/2026]:
 Divergências:
   sku      nome                      categoria  saldo_sistema  quantidade_contada  diferenca
   -------  ------------------------  ---------  -------------  ------------------  ---------
-  CAP-004  Cápsula Lumen Intenso 10  Cápsula    42             39                  -3       
-  CAP-007  Cápsula Lumen Baunilha    Cápsula    19             21                  2        
-  CAP-008  Cápsula Lumen Caramelo    Cápsula    34             32                  -2       
-  ACE-004  Descalcificante           Acessório  5              4                   -1       
+  CAP-004  Cápsula Lumen Intenso 10  Cápsula    35             32                  -3       
+  CAP-007  Cápsula Lumen Baunilha    Cápsula    0              2                   2        
+  CAP-008  Cápsula Lumen Caramelo    Cápsula    15             13                  -2       
+  ACE-004  Descalcificante           Acessório  6              5                   -1       
 
 Possíveis inversões:
   sku_sobra  produto_sobra           sku_falta  produto_falta           quantidade
@@ -73,7 +75,7 @@ Opção:   codigo  nome                   sinal
   RTD     Retorno de degustação  1    
   AJP     Ajuste positivo        1    
   AJN     Ajuste negativo        -1   
-Código do tipo: SKU do produto: Quantidade: Documento (nota fiscal, pedido) ou Enter: Observação ou Enter:   Não foi possível: Saldo insuficiente de CAP-006: tem 5, tentou tirar 999.
+Código do tipo: SKU do produto: Quantidade: Documento (nota fiscal, pedido) ou Enter: Observação ou Enter:   Não foi possível: Saldo insuficiente de CAP-006: tem 3, tentou tirar 999.
 
   1. Listar produtos e saldo
   2. Cadastrar produto
