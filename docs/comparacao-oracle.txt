@@ -1,0 +1,13 @@
+Copiando do MySQL para o Oracle:
+  tipo_movimentacao     11 linhas copiadas
+  produto               15 linhas copiadas
+  movimentacao        1062 linhas copiadas
+  contagem              15 linhas copiadas
+
+Comparando as consultas:
+  saldo de cada produto          igual (15 linhas)
+  perdas e degustação por mês    igual (3 linhas)
+      2026-09  perdas   5  degustação líquida  61
+      2026-10  perdas   7  degustação líquida  57
+      2026-11  perdas   6  degustação líquida  43
+  divergências de 28/11/2026     igual (4 linhas)

@@ -1,0 +1,61 @@
+sku | nome | estoque_minimo | saldo | repor
+CAP-007 | Cápsula Lumen Baunilha | 15 | 0 | 15
+CAP-006 | Cápsula Lumen Descafeinado | 15 | 3 | 12
+ACE-002 | Xícara de Lungo 150ml | 6 | 0 | 6
+ACE-003 | Copo Térmico 300ml | 5 | 0 | 5
+ACE-001 | Xícara de Espresso 80ml | 6 | 2 | 4
+ACE-004 | Descalcificante | 8 | 6 | 2
+ACE-005 | Porta-cápsulas | 3 | 1 | 2
+CAP-005 | Cápsula Lumen Intenso 12 | 20 | 18 | 2
+MAQ-001 | Máquina Lumen Compacta | 2 | 0 | 2
+MAQ-002 | Máquina Lumen com Vaporizador | 1 | 0 | 1
+
+sku | nome | perdas | degustado | retornado | degustacao_liquida
+ACE-002 | Xícara de Lungo 150ml | 3 | 0 | 0 | 0
+CAP-002 | Cápsula Lumen Origem Colômbia | 2 | 26 | 4 | 22
+CAP-003 | Cápsula Lumen Origem Etiópia | 2 | 16 | 1 | 15
+CAP-008 | Cápsula Lumen Caramelo | 2 | 18 | 3 | 15
+CAP-006 | Cápsula Lumen Descafeinado | 2 | 15 | 2 | 13
+ACE-001 | Xícara de Espresso 80ml | 2 | 0 | 0 | 0
+ACE-004 | Descalcificante | 2 | 0 | 0 | 0
+CAP-005 | Cápsula Lumen Intenso 12 | 1 | 28 | 4 | 24
+ACE-003 | Copo Térmico 300ml | 1 | 0 | 0 | 0
+ACE-005 | Porta-cápsulas | 1 | 0 | 0 | 0
+CAP-001 | Cápsula Lumen Origem Brasil | 0 | 29 | 4 | 25
+CAP-004 | Cápsula Lumen Intenso 10 | 0 | 28 | 3 | 25
+CAP-007 | Cápsula Lumen Baunilha | 0 | 26 | 4 | 22
+
+mes | perdas | degustacao_liquida
+2026-09 | 5 | 61
+2026-10 | 7 | 57
+2026-11 | 6 | 43
+
+sku | nome | categoria | saldo_sistema | quantidade_contada | diferenca
+CAP-004 | Cápsula Lumen Intenso 10 | Cápsula | 35 | 32 | -3
+CAP-007 | Cápsula Lumen Baunilha | Cápsula | 0 | 2 | 2
+CAP-008 | Cápsula Lumen Caramelo | Cápsula | 15 | 13 | -2
+ACE-004 | Descalcificante | Acessório | 6 | 5 | -1
+
+id_movimentacao | data_hora | codigo | tipo | quantidade | documento | observacao | usuario
+1055 | 2026-11-28 11:44:00 | VEN | Venda | -1 |  |  | bruno.loja
+1031 | 2026-11-25 15:33:00 | VEN | Venda | -3 |  |  | bruno.loja
+1026 | 2026-11-25 14:21:00 | VEN | Venda | -1 |  |  | carla.loja
+1023 | 2026-11-25 13:38:00 | VEN | Venda | -3 |  |  | bruno.loja
+1009 | 2026-11-23 15:35:00 | VEN | Venda | -4 |  |  | ana.estoque
+1010 | 2026-11-23 14:36:00 | VEN | Venda | -4 |  |  | bruno.loja
+1011 | 2026-11-23 12:54:00 | VEN | Venda | -4 |  |  | carla.loja
+1002 | 2026-11-23 09:49:00 | ENT | Entrada | 18 | NF-1016 |  | ana.estoque
+981 | 2026-11-21 14:37:00 | VEN | Venda | -3 |  |  | carla.loja
+957 | 2026-11-19 20:04:00 | VEN | Venda | -1 |  |  | bruno.loja
+953 | 2026-11-18 20:54:00 | VEN | Venda | -2 |  |  | bruno.loja
+956 | 2026-11-18 18:29:00 | TRS | Troca (saída) | -1 |  | Cliente trocou o sabor | carla.loja
+948 | 2026-11-18 16:50:00 | VEN | Venda | -2 |  |  | carla.loja
+924 | 2026-11-16 15:33:00 | VEN | Venda | -1 |  |  | carla.loja
+920 | 2026-11-16 12:37:00 | VEN | Venda | -3 |  |  | ana.estoque
+925 | 2026-11-16 11:50:00 | VEN | Venda | -2 |  |  | carla.loja
+918 | 2026-11-16 08:47:00 | ENT | Entrada | 15 | NF-1015 |  | ana.estoque
+903 | 2026-11-15 21:59:00 | VEN | Venda | -3 |  |  | carla.loja
+907 | 2026-11-15 19:42:00 | VEN | Venda | -4 |  |  | carla.loja
+904 | 2026-11-15 13:39:00 | VEN | Venda | -2 |  |  | ana.estoque
+
+ok: sql/oracle/03_consultas.sql
