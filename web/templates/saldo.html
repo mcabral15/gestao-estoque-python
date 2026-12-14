@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Saldo dos produtos</h1>
+<p>As linhas em vermelho estão abaixo do estoque mínimo. Clique no SKU para ver o histórico.</p>
+<table>
+  <tr><th>SKU</th><th>Produto</th><th>Categoria</th><th>Unidade</th><th class="num">Mínimo</th><th class="num">Saldo</th></tr>
+  {% for p in linhas %}
+  <tr class="{{ 'abaixo' if p.saldo < p.estoque_minimo }}">
+    <td><a href="{{ url_for('historico', sku=p.sku) }}">{{ p.sku }}</a></td>
+    <td>{{ p.nome }}</td><td>{{ p.categoria }}</td><td>{{ p.unidade }}</td>
+    <td class="num">{{ p.estoque_minimo }}</td><td class="num">{{ p.saldo }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

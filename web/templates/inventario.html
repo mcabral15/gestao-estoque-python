@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Inventário</h1>
+<h2>Registrar contagem</h2>
+<form method="post" class="formulario">
+  <label>Data <input type="date" name="data" value="{{ dia.isoformat() }}"></label>
+  <label>Produto
+    <select name="sku" required>
+      {% for p in produtos %}<option value="{{ p.sku }}">{{ p.sku }} - {{ p.nome }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Quantidade contada <input name="quantidade" type="number" min="0" required></label>
+  <button>Registrar contagem</button>
+</form>
+<h2>Divergências da contagem de {{ dia.strftime('%d/%m/%Y') }}</h2>
+<form method="get" class="filtro">
+  <label>Data <input type="date" name="data" value="{{ dia.isoformat() }}"></label>
+  <button>Ver</button>
+</form>
+<table>
+  <tr><th>SKU</th><th>Produto</th><th>Categoria</th><th class="num">Sistema</th><th class="num">Contado</th><th class="num">Diferença</th></tr>
+  {% for d in divergencias %}
+  <tr><td>{{ d.sku }}</td><td>{{ d.nome }}</td><td>{{ d.categoria }}</td><td class="num">{{ d.saldo_sistema }}</td>
+      <td class="num">{{ d.quantidade_contada }}</td><td class="num {{ 'neg' if d.diferenca < 0 }}">{{ d.diferenca }}</td></tr>
+  {% else %}
+  <tr><td colspan="6">Nenhuma divergência nessa data.</td></tr>
+  {% endfor %}
+</table>
+<h2>Possíveis inversões</h2>
+<p>Produtos da mesma categoria em que a sobra de um é igual à falta do outro. Não prova nada, só mostra por onde começar a conferir.</p>
+<table>
+  <tr><th>Sobrando</th><th>Faltando</th><th class="num">Quantidade</th></tr>
+  {% for i in inversoes %}
+  <tr><td>{{ i.sku_sobra }} - {{ i.produto_sobra }}</td><td>{{ i.sku_falta }} - {{ i.produto_falta }}</td><td class="num">{{ i.quantidade }}</td></tr>
+  {% else %}
+  <tr><td colspan="3">Nenhuma.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

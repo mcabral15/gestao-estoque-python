@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Histórico de {{ sku }}</h1>
+<p>Últimas 50 movimentações, da mais nova para a mais antiga.</p>
+<table>
+  <tr><th>Data e hora</th><th>Tipo</th><th class="num">Quantidade</th><th>Documento</th><th>Observação</th><th>Usuário</th></tr>
+  {% for m in linhas %}
+  <tr>
+    <td>{{ m.data_hora.strftime('%d/%m/%Y %H:%M') }}</td><td>{{ m.tipo }}</td>
+    <td class="num {{ 'neg' if m.quantidade < 0 }}">{{ m.quantidade }}</td>
+    <td>{{ m.documento or '' }}</td><td>{{ m.observacao or '' }}</td><td>{{ m.usuario }}</td>
+  </tr>
+  {% else %}
+  <tr><td colspan="6">Nenhuma movimentação.</td></tr>
+  {% endfor %}
+</table>
+<p><a href="{{ url_for('saldo') }}">Voltar</a></p>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Registrar troca</h1>
+<p>A entrada do produto devolvido e a saída do produto entregue são gravadas juntas. Se a saída falhar, a entrada é desfeita.</p>
+<form method="post" class="formulario">
+  <label>Produto devolvido pelo cliente
+    <select name="devolvido" required>
+      {% for p in produtos %}<option value="{{ p.sku }}">{{ p.sku }} - {{ p.nome }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Produto entregue ao cliente
+    <select name="entregue" required>
+      {% for p in produtos %}<option value="{{ p.sku }}">{{ p.sku }} - {{ p.nome }} (saldo {{ p.saldo }})</option>{% endfor %}
+    </select>
+  </label>
+  <label>Quantidade <input name="quantidade" type="number" min="1" required></label>
+  <label>Observação <input name="observacao"></label>
+  <button>Registrar troca</button>
+</form>
+{% endblock %}

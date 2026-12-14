@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Café Lumen | Estoque</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  <header>
+    <strong>Café Lumen | Estoque</strong>
+    <nav>
+      <a href="{{ url_for('saldo') }}">Saldo</a>
+      <a href="{{ url_for('movimentar') }}">Movimentação</a>
+      <a href="{{ url_for('troca') }}">Troca</a>
+      <a href="{{ url_for('inventario_pagina') }}">Inventário</a>
+      <a href="{{ url_for('relatorio_perdas') }}">Relatórios</a>
+    </nav>
+    <form method="post" action="{{ url_for('trocar_usuario') }}" class="usuario">
+      <label>Usuário <input name="usuario" value="{{ session.get('usuario', '') }}" placeholder="seu nome"></label>
+      <button>OK</button>
+    </form>
+  </header>
+  <main>
+    {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+      <p class="aviso {{ categoria }}">{{ mensagem }}</p>
+    {% endfor %}
+    {% block conteudo %}{% endblock %}
+  </main>
+</body>
+</html>

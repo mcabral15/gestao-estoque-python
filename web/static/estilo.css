@@ -1,0 +1,24 @@
+body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; color: #222; background: #f6f4f1; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding: 12px 24px; background: #3b2a20; color: #fff; }
+header a { color: #f3dcc4; margin-right: 14px; text-decoration: none; }
+header a:hover { text-decoration: underline; }
+.usuario { margin-left: auto; }
+.usuario input { width: 120px; }
+main { max-width: 1000px; margin: 0 auto; padding: 16px 24px 40px; }
+h1 { font-size: 1.5em; }
+h2 { font-size: 1.15em; margin-top: 28px; }
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { padding: 6px 10px; border-bottom: 1px solid #e2ddd6; text-align: left; }
+th { background: #efe9e2; }
+.num { text-align: right; }
+.neg { color: #b3261e; }
+tr.abaixo td { background: #fbe4e2; }
+.formulario { display: grid; gap: 10px; max-width: 480px; }
+.formulario label { display: grid; gap: 4px; }
+.filtro { display: flex; gap: 12px; align-items: end; margin-bottom: 12px; }
+input, select, button { font: inherit; padding: 5px 8px; }
+button { background: #6b4a35; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+.aviso { padding: 8px 12px; border-radius: 4px; }
+.aviso.ok { background: #e3f2e5; color: #1e5b2a; }
+.aviso.erro { background: #fbe4e2; color: #8a1f17; }
+.formulario button { justify-self: start; }

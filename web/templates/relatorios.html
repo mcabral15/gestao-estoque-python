@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Relatórios</h1>
+<form method="get" class="filtro">
+  <label>Início <input type="date" name="inicio" value="{{ inicio.isoformat() }}"></label>
+  <label>Fim <input type="date" name="fim" value="{{ fim.isoformat() }}"></label>
+  <button>Filtrar</button>
+  <a href="{{ url_for('perdas_csv', inicio=inicio.isoformat(), fim=fim.isoformat()) }}">Baixar CSV</a>
+</form>
+<h2>Perdas e degustações de {{ inicio.strftime('%d/%m/%Y') }} a {{ fim.strftime('%d/%m/%Y') }}</h2>
+<table>
+  <tr><th>SKU</th><th>Produto</th><th class="num">Perdas</th><th class="num">Degustado</th><th class="num">Retornado</th><th class="num">Degustação líquida</th></tr>
+  {% for l in perdas %}
+  <tr><td>{{ l.sku }}</td><td>{{ l.nome }}</td><td class="num">{{ l.perdas }}</td><td class="num">{{ l.degustado }}</td>
+      <td class="num">{{ l.retornado }}</td><td class="num">{{ l.degustacao_liquida }}</td></tr>
+  {% else %}
+  <tr><td colspan="6">Nada no período.</td></tr>
+  {% endfor %}
+</table>
+<h2>Abaixo do estoque mínimo</h2>
+<table>
+  <tr><th>SKU</th><th>Produto</th><th class="num">Mínimo</th><th class="num">Saldo</th><th class="num">Repor</th></tr>
+  {% for l in abaixo %}
+  <tr><td>{{ l.sku }}</td><td>{{ l.nome }}</td><td class="num">{{ l.estoque_minimo }}</td><td class="num">{{ l.saldo }}</td><td class="num">{{ l.repor }}</td></tr>
+  {% else %}
+  <tr><td colspan="5">Nenhum produto abaixo do mínimo.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h1>Registrar movimentação</h1>
+<p>Perda e ajuste precisam de motivo na observação. Para troca, use a página Troca.</p>
+<form method="post" class="formulario">
+  <label>Tipo
+    <select name="codigo" required>
+      {% for t in tipos %}<option value="{{ t.codigo }}">{{ t.codigo }} - {{ t.nome }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Produto
+    <select name="sku" required>
+      {% for p in produtos %}<option value="{{ p.sku }}">{{ p.sku }} - {{ p.nome }} (saldo {{ p.saldo }})</option>{% endfor %}
+    </select>
+  </label>
+  <label>Quantidade <input name="quantidade" type="number" min="1" required></label>
+  <label>Documento <input name="documento" placeholder="nota fiscal, pedido"></label>
+  <label>Observação <input name="observacao"></label>
+  <button>Registrar</button>
+</form>
+{% endblock %}
