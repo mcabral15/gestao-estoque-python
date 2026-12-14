@@ -1,0 +1,7 @@
+ação                  consulta_loja     operador_estoque  gerente_estoque   
+listar produtos       permitido         permitido         permitido         
+registrar venda       negado (1142)     permitido         permitido         
+registrar contagem    negado (1142)     permitido         permitido         
+cadastrar produto     negado (1142)     negado (1142)     permitido         
+apagar movimentação   negado (1142)     negado (1142)     negado (1142)     
+alterar movimentação  negado (1142)     negado (1142)     negado (1142)     

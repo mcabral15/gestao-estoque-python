@@ -160,6 +160,13 @@ def main():
             print(f"  Não foi possível: {erro}")
         except ValueError:
             print("  Data inválida. Use o formato dd/mm/aaaa.")
+        except ErroMySQL as erro:
+            # 1142 e 1143: o usuário do MySQL não tem permissão na tabela ou na coluna.
+            conexao.rollback()
+            if erro.errno in (1142, 1143):
+                print("  Seu usuário do MySQL não tem permissão para fazer isso.")
+            else:
+                print(f"  Erro do banco: {erro.msg}")
 
     conexao.close()
     print("Até mais.")
