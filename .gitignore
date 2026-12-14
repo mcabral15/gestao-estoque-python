@@ -10,3 +10,7 @@ desktop.ini
 
 # Relatórios gerados pelo sistema
 relatorios/
+
+# Power BI: configurações locais e cache
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf

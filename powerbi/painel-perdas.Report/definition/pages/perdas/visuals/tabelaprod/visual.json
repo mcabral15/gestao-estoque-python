@@ -1,0 +1,162 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "tabelaprod",
+  "position": {
+    "x": 20,
+    "y": 425,
+    "z": 0,
+    "height": 285,
+    "width": 800,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "produto"
+                    }
+                  },
+                  "Property": "sku"
+                }
+              },
+              "queryRef": "produto.sku",
+              "nativeQueryRef": "produto_sku",
+              "displayName": "SKU"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "produto"
+                    }
+                  },
+                  "Property": "nome"
+                }
+              },
+              "queryRef": "produto.nome",
+              "nativeQueryRef": "produto_nome",
+              "displayName": "Produto"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movimentacao"
+                    }
+                  },
+                  "Property": "Perdas (un)"
+                }
+              },
+              "queryRef": "movimentacao.Perdas (un)",
+              "nativeQueryRef": "movimentacao_Perdas (un)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movimentacao"
+                    }
+                  },
+                  "Property": "Degustação Cliente (un)"
+                }
+              },
+              "queryRef": "movimentacao.Degustação Cliente (un)",
+              "nativeQueryRef": "movimentacao_Degustação Cliente (un)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movimentacao"
+                    }
+                  },
+                  "Property": "Degustação Equipe (un)"
+                }
+              },
+              "queryRef": "movimentacao.Degustação Equipe (un)",
+              "nativeQueryRef": "movimentacao_Degustação Equipe (un)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movimentacao"
+                    }
+                  },
+                  "Property": "Retorno de Degustação (un)"
+                }
+              },
+              "queryRef": "movimentacao.Retorno de Degustação (un)",
+              "nativeQueryRef": "movimentacao_Retorno de Degustação (un)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movimentacao"
+                    }
+                  },
+                  "Property": "Degustação Líquida (un)"
+                }
+              },
+              "queryRef": "movimentacao.Degustação Líquida (un)",
+              "nativeQueryRef": "movimentacao_Degustação Líquida (un)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "movimentacao"
+                  }
+                },
+                "Property": "Degustação Líquida (un)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Por produto'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

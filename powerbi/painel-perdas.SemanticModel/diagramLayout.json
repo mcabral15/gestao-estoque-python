@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 618.358936921062,
+            "y": 393.25516230308142
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "f14ae378-caa3-47d6-8a2a-dd7060c92423",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.17814520591531,
+            "y": 176.21687451286061
+          },
+          "nodeIndex": "movimentacao",
+          "nodeLineageTag": "5cdd5169-d3f5-4ef9-9d34-4a4718558a5b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 400.08635641760156
+          },
+          "nodeIndex": "produto",
+          "nodeLineageTag": "6091e686-34ed-4629-8e6e-f38e48094012",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 303.54692447870349,
+            "y": -50
+          },
+          "nodeIndex": "tipo_movimentacao",
+          "nodeLineageTag": "d8041daa-dc02-4770-9be4-f0ba22bb8be3",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

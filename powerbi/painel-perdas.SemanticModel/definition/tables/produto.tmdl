@@ -1,0 +1,59 @@
+table produto
+	lineageTag: 6091e686-34ed-4629-8e6e-f38e48094012
+
+	column id_produto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 260044a8-4b6b-489d-88d0-2db0ab8ce1c4
+		summarizeBy: none
+		sourceColumn: id_produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column sku
+		dataType: string
+		lineageTag: 4001fc3c-83c2-4b64-9242-ff381a83e5f1
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 35243948-713d-4e34-886e-0efe0447fafd
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column categoria
+		dataType: string
+		lineageTag: f175f4dd-9e0a-414d-ae67-aebc90d57ba5
+		summarizeBy: none
+		sourceColumn: categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column estoque_minimo
+		dataType: int64
+		formatString: 0
+		lineageTag: efbb6b92-ceef-48ae-b0ca-9b4ab197c6c0
+		summarizeBy: none
+		sourceColumn: estoque_minimo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition produto = m
+		mode: import
+		source =
+				let
+				    Fonte = MySQL.Database(ServidorMySQL, BancoMySQL),
+				    Tabela = Fonte{[Schema=BancoMySQL, Item="produto"]}[Data],
+				    Colunas = Table.SelectColumns(Tabela, {"id_produto", "sku", "nome", "categoria", "estoque_minimo"}),
+				    Tipos = Table.TransformColumnTypes(Colunas, {{"id_produto", Int64.Type}, {"sku", type text}, {"nome", type text}, {"categoria", type text}, {"estoque_minimo", Int64.Type}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,17 @@
+relationship 67d55c29-bfa9-4742-a970-ffd78b3aff22
+	fromColumn: movimentacao.id_produto
+	toColumn: produto.id_produto
+
+relationship 61bfa832-dc0f-4a2a-bba7-d88cff9041ad
+	fromColumn: movimentacao.id_tipo
+	toColumn: tipo_movimentacao.id_tipo
+
+relationship df047384-5058-4f4d-b5d6-816d67719746
+	fromColumn: movimentacao.Data
+	toColumn: Calendario.Date
+
+relationship c203b1f9-2fd3-4d21-8033-1a8e8b0c3f48
+	joinOnDateBehavior: datePartOnly
+	fromColumn: movimentacao.data_hora
+	toColumn: LocalDateTable_e6906ee5-d602-4122-8522-3796fd9b8a8d.Date
+

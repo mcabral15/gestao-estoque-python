@@ -1,0 +1,23 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["produto","tipo_movimentacao","movimentacao","ServidorMySQL","BancoMySQL"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table produto
+ref table tipo_movimentacao
+ref table movimentacao
+ref table Calendario
+ref table DateTableTemplate_559026c4-a41d-4589-8652-a660fb4cec6c
+ref table LocalDateTable_e6906ee5-d602-4122-8522-3796fd9b8a8d
+
+ref cultureInfo pt-BR
+

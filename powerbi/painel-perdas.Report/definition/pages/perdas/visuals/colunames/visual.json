@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "colunames",
+  "position": {
+    "x": 880,
+    "y": 200,
+    "z": 0,
+    "height": 215,
+    "width": 380,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Mês"
+                }
+              },
+              "queryRef": "Calendario.Mês",
+              "nativeQueryRef": "Calendario_Mês",
+              "active": true,
+              "displayName": "Mês"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movimentacao"
+                    }
+                  },
+                  "Property": "Perdas (un)"
+                }
+              },
+              "queryRef": "movimentacao.Perdas (un)",
+              "nativeQueryRef": "movimentacao_Perdas (un)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movimentacao"
+                    }
+                  },
+                  "Property": "Degustação Líquida (un)"
+                }
+              },
+              "queryRef": "movimentacao.Degustação Líquida (un)",
+              "nativeQueryRef": "movimentacao_Degustação Líquida (un)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Por mês'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

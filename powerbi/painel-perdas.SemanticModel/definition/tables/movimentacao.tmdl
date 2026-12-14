@@ -1,0 +1,135 @@
+table movimentacao
+	lineageTag: 5cdd5169-d3f5-4ef9-9d34-4a4718558a5b
+
+	measure 'Perdas (un)' = CALCULATE ( SUM ( movimentacao[quantidade] ), tipo_movimentacao[codigo] = "PER" )
+		formatString: #,0
+		displayFolder: Perdas e degustações
+		lineageTag: 5f2c7cde-6ca2-4abd-a2b7-f85481e7225c
+
+	measure 'Degustação Cliente (un)' = CALCULATE ( SUM ( movimentacao[quantidade] ), tipo_movimentacao[codigo] = "DGC" )
+		formatString: #,0
+		displayFolder: Perdas e degustações
+		lineageTag: 5fe4e4d0-c3a3-4574-beac-066d7ce81b0c
+
+	measure 'Degustação Equipe (un)' = CALCULATE ( SUM ( movimentacao[quantidade] ), tipo_movimentacao[codigo] = "DGE" )
+		formatString: #,0
+		displayFolder: Perdas e degustações
+		lineageTag: bf1558ed-4137-40f1-adb7-719e9d290889
+
+	measure 'Degustado (un)' = [Degustação Cliente (un)] + [Degustação Equipe (un)]
+		formatString: #,0
+		displayFolder: Perdas e degustações
+		lineageTag: ee3338a7-4c92-4bc8-ba30-29fac16b43a7
+
+	measure 'Retorno de Degustação (un)' = CALCULATE ( SUM ( movimentacao[quantidade] ), tipo_movimentacao[codigo] = "RTD" )
+		formatString: #,0
+		displayFolder: Perdas e degustações
+		lineageTag: 692fd500-080e-4492-93cf-f1b326eee3d4
+
+	measure 'Degustação Líquida (un)' =
+			-- o que foi degustado menos o que voltou para venda
+			[Degustado (un)] - [Retorno de Degustação (un)]
+		formatString: #,0
+		displayFolder: Perdas e degustações
+		lineageTag: 33887eb1-52c8-4049-90cb-3dc69ad7a8b4
+
+	measure '% Retorno da Degustação' = DIVIDE ( [Retorno de Degustação (un)], [Degustado (un)] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Perdas e degustações
+		lineageTag: a03e3384-c54e-41b4-ac2a-8744d900bbc5
+
+	column id_movimentacao
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 51c5ddda-fdea-4cc8-8b26-36f3a5f1ff81
+		summarizeBy: sum
+		sourceColumn: id_movimentacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_produto
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 64937f97-96a2-4470-a59e-ac83fc5b7828
+		summarizeBy: none
+		sourceColumn: id_produto
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_tipo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f5907b86-9f5c-4b05-b74d-206be16a9551
+		summarizeBy: none
+		sourceColumn: id_tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 67666483-4a8f-4007-aea7-6652535c780d
+		summarizeBy: sum
+		sourceColumn: quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_hora
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: 78b91d5a-881b-4622-b3bd-02ff9d6de0ef
+		summarizeBy: none
+		sourceColumn: data_hora
+
+		variation Variação
+			isDefault
+			relationship: c203b1f9-2fd3-4d21-8033-1a8e8b0c3f48
+			defaultHierarchy: LocalDateTable_e6906ee5-d602-4122-8522-3796fd9b8a8d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column observacao
+		dataType: string
+		lineageTag: 891d6dad-876c-46df-be76-f9345383f713
+		summarizeBy: none
+		sourceColumn: observacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column usuario
+		dataType: string
+		lineageTag: 10c8eb9d-7f71-40d7-9066-735c4a5bdc23
+		summarizeBy: none
+		sourceColumn: usuario
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4c91f88b-a1d9-4e30-a914-18481e0a48da
+		summarizeBy: none
+		sourceColumn: Data
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition movimentacao = m
+		mode: import
+		source =
+				let
+				    Fonte = MySQL.Database(ServidorMySQL, BancoMySQL),
+				    Tabela = Fonte{[Schema=BancoMySQL, Item="movimentacao"]}[Data],
+				    Colunas = Table.SelectColumns(Tabela, {"id_movimentacao", "id_produto", "id_tipo", "quantidade", "data_hora", "observacao", "usuario"}),
+				    Tipos = Table.TransformColumnTypes(Colunas, {{"id_movimentacao", Int64.Type}, {"id_produto", Int64.Type}, {"id_tipo", Int64.Type}, {"quantidade", Int64.Type}, {"data_hora", type datetime}, {"observacao", type text}, {"usuario", type text}}),
+				    Data = Table.AddColumn(Tipos, "Data", each DateTime.Date([data_hora]), type date)
+				in
+				    Data
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "colunasemana",
+  "position": {
+    "x": 20,
+    "y": 200,
+    "z": 0,
+    "height": 215,
+    "width": 840,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Semana"
+                }
+              },
+              "queryRef": "Calendario.Semana",
+              "nativeQueryRef": "Calendario_Semana",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movimentacao"
+                    }
+                  },
+                  "Property": "Perdas (un)"
+                }
+              },
+              "queryRef": "movimentacao.Perdas (un)",
+              "nativeQueryRef": "movimentacao_Perdas (un)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movimentacao"
+                    }
+                  },
+                  "Property": "Degustação Líquida (un)"
+                }
+              },
+              "queryRef": "movimentacao.Degustação Líquida (un)",
+              "nativeQueryRef": "movimentacao_Degustação Líquida (un)"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Perdas e degustação líquida por semana'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

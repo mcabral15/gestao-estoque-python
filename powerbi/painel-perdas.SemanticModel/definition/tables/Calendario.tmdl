@@ -1,0 +1,72 @@
+table Calendario
+	lineageTag: f14ae378-caa3-47d6-8a2a-dd7060c92423
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: dd/mm/yyyy
+		lineageTag: d83ee7dd-29e3-4c18-ad0d-3a0ff391af28
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cbcd4211-2f73-44b2-be88-c0d132b7961b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mês
+		dataType: string
+		lineageTag: c7a8951b-d0d8-4e67-9dbb-a95bd822beeb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mês]
+		sortByColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Início da semana'
+		dataType: dateTime
+		isHidden
+		formatString: dd/mm/yyyy
+		lineageTag: b9da57f7-8c1b-4849-9996-41d2170da266
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Início da semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semana
+		dataType: string
+		lineageTag: 37e9c50e-6ed2-44b7-84e1-f9637ca31ec6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Semana]
+		sortByColumn: 'Início da semana'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				ADDCOLUMNS (
+				    ADDCOLUMNS (
+				        CALENDAR ( DATE ( 2026, 9, 1 ), DATE ( 2026, 11, 30 ) ),
+				        "Mes", MONTH ( [Date] ),
+				        "Mês", FORMAT ( [Date], "mmm/yyyy" ),
+				        "Início da semana", [Date] - WEEKDAY ( [Date], 2 ) + 1
+				    ),
+				    "Semana", "Semana de " & FORMAT ( [Início da semana], "dd/mm" )
+				)
+
+	annotation PBI_Id = a70756cfacea4ce4929fabaca2db5b9e
+

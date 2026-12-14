@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "painel-perdas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d5d8e066-e3e2-4a3d-aa39-6cbbebc09f60"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "tabelausuario",
+  "position": {
+    "x": 840,
+    "y": 425,
+    "z": 0,
+    "height": 285,
+    "width": 420,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movimentacao"
+                    }
+                  },
+                  "Property": "usuario"
+                }
+              },
+              "queryRef": "movimentacao.usuario",
+              "nativeQueryRef": "movimentacao_usuario",
+              "displayName": "Usuário"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movimentacao"
+                    }
+                  },
+                  "Property": "Perdas (un)"
+                }
+              },
+              "queryRef": "movimentacao.Perdas (un)",
+              "nativeQueryRef": "movimentacao_Perdas (un)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movimentacao"
+                    }
+                  },
+                  "Property": "Degustado (un)"
+                }
+              },
+              "queryRef": "movimentacao.Degustado (un)",
+              "nativeQueryRef": "movimentacao_Degustado (un)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "movimentacao"
+                    }
+                  },
+                  "Property": "% Retorno da Degustação"
+                }
+              },
+              "queryRef": "movimentacao.% Retorno da Degustação",
+              "nativeQueryRef": "movimentacao_% Retorno da Degustação"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "movimentacao"
+                  }
+                },
+                "Property": "Degustado (un)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Quem registrou'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+table tipo_movimentacao
+	lineageTag: d8041daa-dc02-4770-9be4-f0ba22bb8be3
+
+	column id_tipo
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 90c4eb8d-736e-4f09-becf-11fa2c03dc82
+		summarizeBy: none
+		sourceColumn: id_tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column codigo
+		dataType: string
+		lineageTag: aa3ec38d-36f1-4347-8f61-720b40c82ac9
+		summarizeBy: none
+		sourceColumn: codigo
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 32179025-9895-4e3f-8f19-0cc71b03907b
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column sinal
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 573ce2c7-70aa-4e6b-a6ac-5be22bf091eb
+		summarizeBy: none
+		sourceColumn: sinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tipo_movimentacao = m
+		mode: import
+		source =
+				let
+				    Fonte = MySQL.Database(ServidorMySQL, BancoMySQL),
+				    Tabela = Fonte{[Schema=BancoMySQL, Item="tipo_movimentacao"]}[Data],
+				    Colunas = Table.SelectColumns(Tabela, {"id_tipo", "codigo", "nome", "sinal"}),
+				    Tipos = Table.TransformColumnTypes(Colunas, {{"id_tipo", Int64.Type}, {"codigo", type text}, {"nome", type text}, {"sinal", Int64.Type}})
+				in
+				    Tipos
+
+	annotation PBI_ResultType = Table
+
