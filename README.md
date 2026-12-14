@@ -1,6 +1,6 @@
 # Gestão de estoque em Python e MySQL
 
-Sistema de terminal para controlar o estoque da Café Lumen, uma cafeteria fictícia que vende cápsulas de café, acessórios e máquinas. Todos os produtos, nomes e quantidades são inventados.
+Sistema para controlar o estoque da Café Lumen, que roda no terminal e também como site no navegador. A Café Lumen é uma cafeteria fictícia que vende cápsulas de café, acessórios e máquinas. Todos os produtos, nomes e quantidades são inventados.
 
 ## Objetivo
 
@@ -13,7 +13,9 @@ O que o sistema faz:
 - mostra o histórico de um produto, com quem registrou cada movimentação;
 - lista o que está abaixo do estoque mínimo;
 - resume perdas e degustações do período e exporta para CSV;
-- recebe a contagem física, aponta as divergências e procura possíveis inversões de produto.
+- recebe a contagem física, aponta as divergências e procura possíveis inversões de produto;
+- separa no MySQL quem só consulta, quem registra e quem cadastra produto;
+- mostra perdas e degustações por semana e por mês num painel do Power BI.
 
 ## Regras que o sistema confere antes de gravar
 
@@ -29,7 +31,9 @@ O que o sistema faz:
 ## Tecnologias
 
 - Python 3.12 (biblioteca padrão e `mysql-connector-python`)
+- Flask, para a versão web
 - MySQL 8.4
+- Power BI Desktop
 - `unittest` para os testes
 
 ## Modelo do banco
@@ -82,15 +86,20 @@ O saldo não fica guardado em coluna nenhuma: é `SUM(quantidade * sinal)` das m
 ```
 sql/01_estrutura.sql       tabelas e view de saldo
 sql/02_dados.sql           tipos de movimentação e produtos
+sql/03_usuarios.sql        usuários do MySQL com permissões diferentes
 src/estoque/conexao.py     conexão com o MySQL (dados de acesso por variável de ambiente)
 src/estoque/produtos.py    cadastro e listagem
 src/estoque/movimentacoes.py  registro das movimentações e todas as regras
 src/estoque/inventario.py  contagem, divergências e possíveis inversões
 src/estoque/relatorios.py  abaixo do mínimo, perdas e degustações, exportação CSV
 src/estoque/__main__.py    menu do terminal
-scripts/carregar_demo.py   cria o banco e registra um mês de movimentações de exemplo
+web/                       versão web (Flask), que usa os mesmos módulos de src/estoque
+powerbi/                   painel de perdas e degustações ligado ao MySQL
+scripts/carregar_demo.py   cria o banco e registra três meses de movimentações de exemplo
+scripts/testar_permissoes.py  testa o que cada usuário do MySQL consegue fazer
 tests/test_regras.py       testes das regras
 docs/                      exemplo de uso e resultado dos testes
+prints/                    telas do site e do Power BI
 ```
 
 ## Como executar
@@ -104,7 +113,7 @@ cd src
 python -m estoque
 ```
 
-O `carregar_demo.py` apaga e recria o banco `estoque_cafe` com os dados de novembro de 2026. Para começar com o banco vazio, rode só os dois scripts da pasta `sql`.
+O `carregar_demo.py` apaga e recria o banco `estoque_cafe` com os dados de setembro a novembro de 2026. Para começar com o banco vazio, rode só os dois scripts da pasta `sql`.
 
 Por padrão o programa conecta como `root` sem senha em `127.0.0.1`. Para usar outro usuário, defina as variáveis antes de rodar (exemplo no PowerShell):
 
@@ -113,11 +122,57 @@ $env:ESTOQUE_USUARIO = "seu_usuario"
 $env:ESTOQUE_SENHA = "sua_senha"
 ```
 
+Versão web (abre em http://127.0.0.1:5000):
+
+```
+python web/app.py
+```
+
 Testes (usam um banco separado, `estoque_cafe_teste`, recriado a cada teste):
 
 ```
 python -m unittest discover -s tests -v
 ```
+
+## Usuários do MySQL
+
+Até então o programa entrava como `root`, que pode tudo. O `sql/03_usuarios.sql` cria três perfis (roles) e um usuário de exemplo para cada:
+
+| Perfil | Usuário de exemplo | O que pode |
+|---|---|---|
+| `estoque_consulta` | `consulta_loja` | só consultar saldo, histórico e relatórios |
+| `estoque_registro` | `operador_estoque` | também registrar movimentação e contagem |
+| `estoque_gerente` | `gerente_estoque` | também cadastrar e alterar produto |
+
+Ninguém tem `UPDATE` ou `DELETE` em `movimentacao`. Registro errado não se apaga, se corrige com um ajuste, que exige motivo e fica com o nome de quem fez. Uma coisa que eu não sabia: o `SELECT ... FOR UPDATE` que trava o produto antes de conferir o saldo precisa da permissão `LOCK TABLES`. Sem ela o operador não conseguia registrar nem uma venda.
+
+Para entrar com um desses usuários, é só trocar as variáveis `ESTOQUE_USUARIO` e `ESTOQUE_SENHA`. Quando o banco recusa, o menu e o site mostram "Seu usuário do MySQL não tem permissão para fazer isso" em vez de fechar com erro. O `scripts/testar_permissoes.py` roda as mesmas ações com cada usuário e desfaz tudo no final:
+
+```
+ação                  consulta_loja     operador_estoque  gerente_estoque
+listar produtos       permitido         permitido         permitido
+registrar venda       negado (1142)     permitido         permitido
+registrar contagem    negado (1142)     permitido         permitido
+cadastrar produto     negado (1142)     negado (1142)     permitido
+apagar movimentação   negado (1142)     negado (1142)     negado (1142)
+alterar movimentação  negado (1142)     negado (1142)     negado (1142)
+```
+
+## Versão web
+
+Fiz com Flask para não reescrever nada: as páginas chamam as mesmas funções de `src/estoque`, então as regras são as mesmas do terminal. Tem páginas de saldo (com os produtos abaixo do mínimo em vermelho), histórico, movimentação, troca, inventário e relatórios com download em CSV. É feita para rodar só no próprio computador, não tem login de verdade.
+
+![Página de inventário](prints/web-inventario.png)
+
+![Página de relatórios](prints/web-relatorios.png)
+
+## Painel no Power BI
+
+O arquivo `powerbi/painel-perdas.pbip` lê o MySQL direto (parâmetros `ServidorMySQL` e `BancoMySQL`). As medidas separam perda, degustação de cliente, degustação de equipe e retorno, e a degustação líquida é o degustado menos o que voltou para venda. Dá para filtrar por mês e por categoria, e a tabela "Quem registrou" mostra quanto cada usuário lançou.
+
+![Painel de perdas e degustações](prints/powerbi-perdas.png)
+
+Nos três meses de exemplo foram 18 perdas e 186 cápsulas degustadas, das quais 25 voltaram para venda. A degustação líquida caiu de 61 em setembro para 43 em novembro.
 
 ## Exemplos de resultado
 
@@ -127,29 +182,29 @@ Os exemplos usam os dados do `carregar_demo.py`. A sessão completa está em `do
 
 ```
   sku      nome                      categoria  saldo_sistema  quantidade_contada  diferenca
-  CAP-004  Cápsula Lumen Intenso 10  Cápsula    42             39                  -3
-  CAP-007  Cápsula Lumen Baunilha    Cápsula    19             21                  2
-  CAP-008  Cápsula Lumen Caramelo    Cápsula    34             32                  -2
-  ACE-004  Descalcificante           Acessório  5              4                   -1
+  CAP-004  Cápsula Lumen Intenso 10  Cápsula    35             32                  -3
+  CAP-007  Cápsula Lumen Baunilha    Cápsula    0              2                   2
+  CAP-008  Cápsula Lumen Caramelo    Cápsula    15             13                  -2
+  ACE-004  Descalcificante           Acessório  6              5                   -1
 
 Possíveis inversões:
   sku_sobra  produto_sobra           sku_falta  produto_falta           quantidade
   CAP-007    Cápsula Lumen Baunilha  CAP-008    Cápsula Lumen Caramelo  2
 ```
 
-Baunilha sobrando 2 e Caramelo faltando 2, os dois da mesma linha: provavelmente um foi registrado no lugar do outro. O sistema não afirma isso, só mostra por onde começar a conferir.
+Baunilha sobrando 2 (o sistema diz que acabou) e Caramelo faltando 2, os dois da mesma linha: provavelmente um foi registrado no lugar do outro. O sistema não afirma isso, só mostra por onde começar a conferir.
 
 **Regras recusando registros errados**
 
 ```
-  Não foi possível: Saldo insuficiente de CAP-006: tem 5, tentou tirar 999.
+  Não foi possível: Saldo insuficiente de CAP-006: tem 3, tentou tirar 999.
   Não foi possível: Perda precisa de um motivo na observação.
 ```
 
 **Testes**
 
 ```
-Ran 11 tests in 3.370s
+Ran 11 tests in 2.681s
 
 OK
 ```
@@ -161,10 +216,6 @@ OK
 - Passar valores para o SQL com `%s` em vez de juntar texto, para evitar SQL injection.
 - Usar `SELECT ... FOR UPDATE` para travar o produto enquanto confiro o saldo.
 - Escrever testes que recriam o banco do zero, para cada teste começar do mesmo ponto.
-
-## Próximos passos
-
-- Criar usuários no MySQL com permissões diferentes para quem só consulta e quem registra.
-- Fazer uma versão com interface web.
-- Ligar os dados ao Power BI para acompanhar perdas e degustações por mês.
-- Testar a mesma estrutura no Oracle SQL.
+- Dar permissão por função no MySQL com roles, e que o `FOR UPDATE` também depende de permissão.
+- Reaproveitar o mesmo código em duas interfaces (terminal e web) deixando as regras fora delas.
+- Ligar o Power BI direto no MySQL e montar medidas em DAX para cada tipo de movimentação.
