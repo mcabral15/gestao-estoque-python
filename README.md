@@ -2,6 +2,10 @@
 
 Sistema para controlar o estoque da Café Lumen, que roda no terminal e também como site no navegador. A Café Lumen é uma cafeteria fictícia que vende cápsulas de café, acessórios e máquinas. Todos os produtos, nomes e quantidades são inventados.
 
+![Página de inventário](prints/web-inventario.png)
+
+**Resultado principal:** o sistema recusa registro errado antes de gravar e, depois da contagem, mostra as divergências e os produtos que podem ter sido trocados entre si.
+
 ## Objetivo
 
 Trabalho no estoque de uma loja e boa parte da rotina é registrar movimentações e depois descobrir por que o físico não bate com o sistema. No meu outro projeto, [controle-estoque-sql](https://github.com/mcabral15/controle-estoque-sql), fiz as consultas em SQL. Aqui a ideia foi dar um passo antes: um programa que registra as movimentações e não deixa gravar o que está errado.
@@ -165,7 +169,7 @@ alterar movimentação  negado (1142)     negado (1142)     negado (1142)
 
 Fiz com Flask para não reescrever nada: as páginas chamam as mesmas funções de `src/estoque`, então as regras são as mesmas do terminal. Tem páginas de saldo (com os produtos abaixo do mínimo em vermelho), histórico, movimentação, troca, inventário e relatórios com download em CSV. É feita para rodar só no próprio computador, não tem login de verdade.
 
-![Página de inventário](prints/web-inventario.png)
+A página de inventário está na imagem do começo. Esta é a de relatórios:
 
 ![Página de relatórios](prints/web-relatorios.png)
 
